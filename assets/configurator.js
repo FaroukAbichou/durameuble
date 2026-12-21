@@ -11,7 +11,7 @@
   let CATDATA = null;
   const api = async (path, body) => {
     if (path === '/api/catalog') {
-      CATDATA = await (await fetch(BASE + '/assets/catalog.json')).json();
+      CATDATA = await (await fetch(BASE + '/assets/catalog.json?v=' + Date.now().toString(36).slice(0, -4))).json();
       return CATDATA;
     }
     if (path === '/api/preview') {
