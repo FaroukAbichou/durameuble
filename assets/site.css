@@ -255,3 +255,19 @@ footer { background: var(--dark); color: #fff; padding: 100px var(--side) 0; min
   .f-bottom .links a { display: inline-block; margin: 8px 20px 0 0; }
   .f-bottom .links span { display: block; }
 }
+
+/* ---------- cards with a picture (home) ---------- */
+.news .slot { aspect-ratio: 4 / 3; margin-bottom: 36px; }
+
+/* ---------- featured project: two tall pictures + text (home) ---------- */
+.feature { display: grid; grid-template-columns: 7fr 5fr; align-items: center; gap: 0; padding: 110px var(--side) 110px 0; }
+.feature-pics { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.feature-pics .slot { aspect-ratio: 4 / 5; }
+.feature-txt { padding: 0 0 0 var(--o1); max-width: 520px; }
+.feature-txt h2 { margin: 6px 0 24px; }
+.feature-txt p { font-size: 16px; line-height: 26px; margin-bottom: 18px; }
+.feature-txt .btn-txt { margin-top: 12px; }
+@media (max-width: 959px) {
+  .feature { grid-template-columns: 1fr; padding: 70px 20px; gap: 40px; }
+  .feature-txt { padding: 0; }
+}
