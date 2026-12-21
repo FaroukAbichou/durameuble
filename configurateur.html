@@ -4,10 +4,10 @@
 <script>window.DM_BASE="/durameuble";window.DM_STATIC=true;</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Configurateur | Composez votre projet — Le DuraMeuble</title>
-<meta name="description" content="Composez votre cuisine ou votre dressing DuraMeuble module par module et envoyez votre projet sur WhatsApp.">
-<meta property="og:title" content="Configurateur | Composez votre projet — Le DuraMeuble">
-<meta property="og:description" content="Composez votre cuisine ou votre dressing DuraMeuble module par module et envoyez votre projet sur WhatsApp.">
+<title>Configurateur 3D | Créez votre meuble — Le DuraMeuble</title>
+<meta name="description" content="Créez votre cuisine ou votre dressing sur mesure en 3D et envoyez votre projet à Le DuraMeuble.">
+<meta property="og:title" content="Configurateur 3D | Créez votre meuble — Le DuraMeuble">
+<meta property="og:description" content="Créez votre cuisine ou votre dressing sur mesure en 3D et envoyez votre projet à Le DuraMeuble.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -46,15 +46,35 @@
   <div class="small">Zarzis, Route de Médenine KM 3<br>WhatsApp : 24 777 792 · 50 198 060</div>
 </div>
 
-<section class="lead"><h2>Composez votre projet module par module : choisissez vos meubles, indiquez les quantités et envoyez-nous la liste sur WhatsApp. Nous vous rappelons pour prendre les mesures.</h2></section>
-<div class="filters" id="famTabs" style="padding:50px 0 0 var(--o2)"></div>
-<section class="indexed">
-  <ul class="index" id="catIndex"></ul>
-  <div class="blocks" id="catBlocks"><p class="t-small" style="padding:40px 0">Chargement des modules…</p></div>
-</section>
+<main class="cfg" id="cfg">
+  <section class="cfg-stage">
+    <div class="cfg-3d" id="v3"></div>
+    <div class="cfg-head">
+      <div class="cfg-name" id="cfgName">Choisissez un modèle</div>
+      <div class="cfg-dims" id="cfgDims"></div>
+    </div>
+    <div class="cfg-warn" id="cfgWarn" hidden></div>
+    <div class="cfg-loading" id="cfgLoading" hidden>Calcul…</div>
+  </section>
+
+  <aside class="cfg-panel">
+    <ol class="cfg-steps" id="cfgSteps">
+      <li data-step="0">Modèle</li>
+      <li data-step="1">Dimensions</li>
+      <li data-step="2">Aménagement</li>
+      <li data-step="3">Finitions</li>
+      <li data-step="4">Résumé</li>
+    </ol>
+    <div class="cfg-body" id="cfgBody"></div>
+    <div class="cfg-nav">
+      <button class="btn-txt" id="cfgPrev">Retour</button>
+      <button class="btn-primary" id="cfgNext">Suivant</button>
+    </div>
+  </aside>
+</main>
 
 <div class="cfg-bar" id="cfgBar">
-  <div class="cfg-bar-l"><b id="barCount">0</b>meuble(s) dans mon projet</div>
+  <div class="cfg-bar-l"><b id="barCount">0</b>meuble(s) dans mon projet <span id="barEst"></span></div>
   <div class="cfg-bar-r">
     <button class="btn" id="openProject">Voir mon projet</button>
     <button class="btn-primary" id="openSend" disabled>Envoyer ma demande</button>
@@ -66,6 +86,7 @@
     <button class="modal-x" data-close aria-label="Fermer">✕</button>
     <h3 class="cfg-h">Mon projet</h3>
     <div id="projList"></div>
+    <div class="proj-est" id="projEst"></div>
     <div class="modal-actions">
       <button class="btn-txt" data-close>Continuer</button>
       <button class="btn-primary" id="projSend">Envoyer ma demande</button>
@@ -77,13 +98,13 @@
   <div class="modal-box">
     <button class="modal-x" data-close aria-label="Fermer">✕</button>
     <h3 class="cfg-h">Demande de devis</h3>
-    <p class="modal-intro">Votre liste part sur WhatsApp au 24 777 792. Nous vous rappelons pour prendre les mesures et valider le prix.</p>
+    <p class="modal-intro">Votre projet part sur WhatsApp au 24 777 792, tel que vous l’avez dessiné. Nous vous rappelons pour prendre les mesures et valider le prix.</p>
     <form class="form" id="sendForm" style="max-width:none">
-      <div class="field"><label for="f-name">Nom</label><input id="f-name" name="name" required></div>
-      <div class="field"><label for="f-phone">Téléphone</label><input id="f-phone" name="phone" type="tel" required></div>
-      <div class="field"><label for="f-city">Ville</label><input id="f-city" name="city"></div>
-      <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email"></div>
-      <div class="field full"><label for="f-msg">Message</label><textarea id="f-msg" name="message" placeholder="Pièce, mesures du mur, finitions souhaitées…"></textarea></div>
+      <div class="field"><label>Nom</label><input name="name" required></div>
+      <div class="field"><label>Téléphone</label><input name="phone" type="tel" required></div>
+      <div class="field"><label>Ville</label><input name="city"></div>
+      <div class="field"><label>Email (facultatif)</label><input name="email" type="email"></div>
+      <div class="field full"><label>Message</label><textarea name="message" placeholder="Pièce, mesures du mur, délais…"></textarea></div>
       <div class="full"><button class="btn-primary" type="submit">Préparer le message WhatsApp</button></div>
       <p class="msg"></p>
     </form>
@@ -116,6 +137,6 @@
   </div>
 </footer>
 <script src="/durameuble/assets/site.js"></script>
-<script src="/durameuble/assets/projet.js"></script>
+<script src="/durameuble/vendor/three.min.js"></script><script src="/durameuble/vendor/OrbitControls.js"></script><script src="/durameuble/assets/builder.js"></script><script src="/durameuble/assets/viewer3d.js"></script><script src="/durameuble/assets/configurator.js"></script>
 </body>
 </html>
