@@ -1,0 +1,138 @@
+/* Le DuraMeuble — configurator, in the same system as the site (euromobil.com):
+   black / white / #1f1f1f / #333, Bebas titles, light Grotesk text, outline and dark buttons. */
+.cfg { display: grid; grid-template-columns: 1fr 470px; height: calc(100vh - 80px - 72px); min-height: 560px; margin-top: 80px; }
+.cfg-stage { position: relative; background: var(--grey); overflow: hidden; }
+.cfg-3d { position: absolute; inset: 0; }
+.cfg-head { position: absolute; left: var(--side); top: 40px; right: var(--side); pointer-events: none; z-index: 2; }
+.cfg-name { font-family: var(--bebas); font-size: 40px; line-height: 36px; letter-spacing: .9px; color: var(--ink); text-transform: uppercase; }
+.cfg-dims { font-size: 15px; line-height: 26px; color: #000; margin-top: 12px; }
+.cfg-warn { position: absolute; left: var(--side); bottom: 50px; max-width: 460px; background: #fff; border-left: 2px solid #000; padding: 10px 14px; font-size: 14px; line-height: 20px; }
+.cfg-loading { position: absolute; right: 24px; bottom: 50px; font-size: 13px; color: #777; }
+
+/* the plugin's 3D view */
+.v3d { position: absolute; inset: 0; cursor: grab; }
+.v3d:active { cursor: grabbing; }
+.v3d canvas { display: block; width: 100% !important; height: 100% !important; }
+.v3bar { position: absolute; left: var(--side); bottom: 46px; display: flex; gap: 22px; }
+.v3bar button { border: 0; background: none; padding: 0 0 2px; font-family: var(--bebas); font-size: 16px; letter-spacing: 1px; text-transform: uppercase; color: #000; opacity: .35; cursor: pointer; border-bottom: 1px solid transparent; }
+.v3bar button:hover { opacity: 1; }
+.v3bar button.on { opacity: 1; border-color: #000; }
+.v3tip { position: absolute; bottom: 18px; left: var(--side); right: 0; text-align: left; font-size: 12px; color: #777; pointer-events: none; }
+
+/* panel */
+.cfg-panel { display: flex; flex-direction: column; min-height: 0; background: #fff; }
+.cfg-steps { list-style: none; margin: 0; padding: 30px 40px 0; display: flex; justify-content: space-between; gap: 14px; overflow-x: auto; scrollbar-width: none; }
+.cfg-steps li { position: relative; padding: 0 0 12px; font-family: var(--bebas); font-size: 16px; letter-spacing: 1px; text-transform: uppercase; color: #000; opacity: .3; cursor: pointer; white-space: nowrap; transition: opacity .2s; }
+.cfg-steps li:hover, .cfg-steps li.done { opacity: .6; }
+.cfg-steps li.on { opacity: 1; }
+.cfg-steps li.on::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: #000; }
+.cfg-steps li.off { pointer-events: none; opacity: .15; }
+.cfg-body { flex: 1; overflow-y: auto; padding: 36px 40px 30px; }
+.cfg-nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; border-top: 1px solid var(--line); }
+.cfg-nav .btn-txt { background: none; border-top: 0; border-left: 0; border-right: 0; padding: 0 0 1px; }
+
+.cfg-h { font-family: var(--bebas); font-size: 40px; line-height: 36px; letter-spacing: .9px; color: var(--ink); text-transform: uppercase; margin: 0 0 16px; }
+.cfg-sub { font-size: 15px; line-height: 26px; color: #000; margin-bottom: 30px; }
+
+/* family + category: Bebas links like the site's index */
+.seg, .chips { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-bottom: 18px; }
+.seg button, .chips button { background: none; border: 0; padding: 0 0 2px; font-family: var(--bebas); letter-spacing: 1px; text-transform: uppercase; color: #000; opacity: .3; cursor: pointer; border-bottom: 1px solid transparent; }
+.seg button { font-size: 22px; }
+.chips button { font-size: 16px; }
+.seg button.on, .chips button.on { opacity: 1; border-color: #000; }
+.seg button:hover, .chips button:hover { opacity: 1; }
+.chips { margin-bottom: 30px; }
+
+/* modules: front drawings on grey, as on the Cuisines page */
+.presets { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.preset { border: 1px solid transparent; background: var(--grey); padding: 18px 16px 14px; cursor: pointer; text-align: left; display: flex; flex-direction: column; gap: 12px; transition: border-color .15s; font-family: var(--grotesk); }
+.preset:hover { border-color: #bbb; }
+.preset.on { border-color: #000; }
+.preset svg { height: 110px; width: 100%; }
+.preset .pn { font-size: 13px; line-height: 18px; font-weight: 400; }
+.preset .pd { font-size: 12px; color: #777; }
+
+/* fields */
+.fld { margin-bottom: 28px; }
+.fld > label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 400; text-transform: uppercase; color: #555; margin-bottom: 10px; }
+.fld > label em { font-style: normal; text-transform: none; color: #999; }
+.mm { display: grid; grid-template-columns: 1fr 96px; gap: 18px; align-items: center; }
+.mm input[type=range] { width: 100%; accent-color: #000; }
+.mm .num { display: flex; align-items: center; border-bottom: 1px solid #c8c8c8; }
+.mm .num input { width: 100%; border: 0; padding: 6px 0; font-size: 16px; font-weight: 300; outline: none; background: transparent; }
+.mm .num span { font-size: 13px; color: #888; }
+.stepper { display: inline-flex; align-items: center; border: 1px solid #000; }
+.stepper button { width: 40px; height: 38px; border: 0; background: #fff; font-size: 18px; cursor: pointer; }
+.stepper button:hover { background: #000; color: #fff; }
+.stepper output { width: 46px; text-align: center; font-size: 16px; }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.opts button { background: #fff; border: 1px solid #c8c8c8; padding: 8px 14px; font-size: 14px; font-weight: 300; cursor: pointer; text-align: left; font-family: var(--grotesk); }
+.opts button:hover { border-color: #000; }
+.opts button.on { border-color: var(--dark); background: var(--dark); color: #fff; }
+.fld select { width: 100%; border: 0; border-bottom: 1px solid #c8c8c8; padding: 8px 0; font-size: 16px; font-weight: 300; background: transparent; outline: none; }
+/* finishes: squares, as in the Materiali block */
+.sw { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+.sw button { aspect-ratio: 1; border: 1px solid #ddd; cursor: pointer; background-size: cover; background-position: center; padding: 0; }
+.sw button.on { outline: 1px solid #000; outline-offset: 3px; }
+.sw-name { font-family: var(--bebas); font-size: 18px; letter-spacing: .9px; text-transform: uppercase; margin-top: 14px; }
+
+/* summary */
+.sum-row { display: flex; justify-content: space-between; gap: 20px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.sum-row span:first-child { color: #555; text-transform: uppercase; font-size: 12px; padding-top: 2px; }
+.sum-row span:last-child { text-align: right; }
+.feat { margin: 22px 0 0; padding: 0; list-style: none; font-size: 13px; line-height: 20px; color: #333; }
+.feat li { padding: 3px 0 3px 18px; position: relative; }
+.feat li::before { content: ""; position: absolute; left: 0; top: 13px; width: 10px; height: 1px; background: #000; }
+.est { margin: 26px 0; padding: 22px 24px; background: var(--dark); color: #fff; }
+.est .l { font-size: 12px; text-transform: uppercase; color: rgba(255,255,255,.6); }
+.est b { font-family: var(--bebas); font-size: 32px; line-height: 34px; letter-spacing: .9px; font-weight: 400; display: block; margin-top: 6px; }
+.est small { display: block; font-size: 13px; color: rgba(255,255,255,.7); margin-top: 6px; }
+.add-row { display: grid; grid-template-columns: 1fr 110px; gap: 20px; align-items: end; margin: 10px 0 24px; }
+.add-row input { width: 100%; border: 0; border-bottom: 1px solid #c8c8c8; padding: 8px 0; font-size: 16px; font-weight: 300; outline: none; }
+.full-btn { width: 100%; text-align: center; }
+.again { display: block; margin: 18px auto 0; background: none; border-top: 0; border-left: 0; border-right: 0; }
+
+/* bottom bar */
+.cfg-bar { position: fixed; left: 0; right: 0; bottom: 0; height: 72px; background: var(--dark); color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 var(--side); z-index: 50; }
+.cfg-bar-l { font-size: 15px; }
+.cfg-bar-l b { font-family: var(--bebas); font-size: 26px; font-weight: 400; margin-right: 6px; }
+.cfg-bar-l span { color: rgba(255,255,255,.6); margin-left: 14px; }
+.cfg-bar-r { display: flex; gap: 14px; align-items: center; }
+.cfg-bar .btn { margin: 0; padding: 9px 24px 12px; }
+.cfg-bar .btn-primary { background: #fff; color: var(--dark); border-color: #fff; padding: 11px 24px; }
+.cfg-bar .btn-primary:hover { background: transparent; color: #fff; }
+body:has(.cfg-bar) footer { padding-bottom: 112px; }
+
+/* modals */
+.modal { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 300; display: flex; align-items: center; justify-content: center; padding: 20px; }
+.modal[hidden] { display: none; }
+.modal-box { position: relative; background: #fff; width: min(720px, 100%); max-height: 90vh; overflow-y: auto; padding: 56px 60px 46px; }
+.modal-x { position: absolute; top: 20px; right: 24px; background: none; border: 0; font-size: 22px; cursor: pointer; }
+.modal-intro { margin: 0 0 30px; font-size: 15px; line-height: 26px; }
+.modal-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 30px; }
+.modal-actions .btn-txt { background: none; border-top: 0; border-left: 0; border-right: 0; }
+.pitem { display: grid; grid-template-columns: 1fr auto auto; gap: 20px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.pitem .pn { font-weight: 400; }
+.pitem .pd { font-size: 13px; color: #777; }
+.pitem .q { font-size: 14px; }
+.pitem .acts { display: flex; gap: 16px; }
+.pitem .acts button { background: none; border: 0; border-bottom: 1px solid #000; font-size: 13px; cursor: pointer; padding: 0; }
+.proj-est { margin-top: 20px; font-size: 15px; }
+.empty { color: #555; padding: 20px 0; }
+
+@media (max-width: 959px) {
+  .cfg { grid-template-columns: 1fr; height: auto; }
+  .cfg-stage { height: 52vh; min-height: 320px; }
+  .cfg-head { left: 20px; top: 20px; right: 20px; }
+  .cfg-name { font-size: 28px; line-height: 28px; }
+  .v3bar { left: 20px; bottom: 36px; gap: 14px; }
+  .v3tip { left: 20px; }
+  .cfg-steps { padding: 22px 20px 0; overflow-x: auto; gap: 18px; }
+  .cfg-body { padding: 26px 20px; }
+  .cfg-nav { padding: 16px 20px 90px; }
+  .cfg-bar { padding: 0 14px; height: 64px; }
+  .cfg-bar-l span { display: none; }
+  .cfg-bar .btn, .cfg-bar .btn-primary { padding: 8px 12px; font-size: 13px; }
+  .modal-box { padding: 46px 20px 26px; }
+  .sw { grid-template-columns: repeat(5, 1fr); }
+}

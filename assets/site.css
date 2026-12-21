@@ -1,0 +1,257 @@
+/* Le DuraMeuble — site style, following euromobil.com's system:
+   black / white / #1f1f1f / #333 only, Bebas Neue titles, Hanken (HK) Grotesk text,
+   a 12-column grid on the page width (offset-1 = 8.333 %, offset-2 = 16.667 %),
+   outline buttons, underlined text links, sticky Bebas index on the left. */
+:root {
+  --bebas: "Bebas Neue", Impact, sans-serif;
+  --grotesk: "Hanken Grotesk", sans-serif;
+  --black: #000;
+  --ink: #333;
+  --dark: #1f1f1f;
+  --line: #e5e5e5;
+  --grey: #f4f4f4;
+  --side: 47px;
+  --o1: 8.3333%;
+  --o2: 16.6667%;
+  /* only the logo keeps the brand colours */
+  --brand-navy: #1d2a4d;
+  --brand-gold: #c8a96a;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; scroll-behavior: smooth; }
+body { margin: 0; font-family: var(--grotesk); font-weight: 300; font-size: 16px; line-height: 24px; color: #000; background: #fff; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+h1, h2, h3, h4, h5, h6, p { margin: 0; font-weight: 400; }
+svg { display: block; }
+button, input, select, textarea { font: inherit; color: inherit; }
+
+/* ---------- type ---------- */
+.bebas { font-family: var(--bebas); font-weight: 400; }
+.t-xlarge { font-family: var(--bebas); font-size: 40px; line-height: 36px; letter-spacing: .9px; color: var(--ink); text-transform: uppercase; }
+.t-medium { font-size: 18px; line-height: 28px; }
+.t-small { font-size: 15px; line-height: 26px; }
+
+/* ---------- logo (brand colours) ---------- */
+.logo-mark { display: flex; align-items: center; gap: 6px; line-height: 1; }
+.logo-mark .dura { font-weight: 800; font-size: 27px; letter-spacing: .5px; color: #fff; transition: color .2s; }
+.logo-mark .meuble { position: relative; font-weight: 500; font-size: 15px; letter-spacing: 2.5px; color: var(--brand-gold); padding-top: 7px; }
+.logo-mark .meuble::before { content: ""; position: absolute; left: 0; top: 0; width: 14px; height: 7px;
+  border-left: 2px solid var(--brand-gold); border-top: 2px solid var(--brand-gold); transform: skewX(-35deg) translateX(4px); }
+
+/* ---------- header ---------- */
+.header { position: fixed; top: 0; left: 0; right: 0; height: 80px; z-index: 100; background: transparent; transition: background-color .2s ease-in-out; }
+.header nav { display: flex; align-items: stretch; justify-content: space-between; height: 80px; margin: 0 var(--side); }
+.logo { display: flex; align-items: center; }
+.menu { display: flex; list-style: none; margin: 0; padding: 0; }
+.menu > li { display: flex; margin-left: 30px; }
+.menu > li:first-child { margin-left: 0; }
+.menu a { display: flex; align-items: center; height: 80px; padding-top: 15px; font-weight: 500; font-size: 15px; color: #fff; transition: color .1s ease-in-out; position: relative; }
+.menu .text a { padding-left: 15px; padding-right: 12px; }
+.menu .text a.on { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.menu .icon a { padding: 15px 15px 0; }
+.menu svg { stroke: currentColor; }
+.menu .lang span { text-transform: uppercase; margin-right: 9px; }
+.menu .count { position: absolute; top: 26px; right: 6px; min-width: 15px; height: 15px; border-radius: 8px; background: currentColor; font-size: 10px; line-height: 15px; text-align: center; padding: 0 3px; }
+.menu .count b { color: #fff; font-weight: 500; mix-blend-mode: normal; }
+.header.solid .menu .count b, .header.always .menu .count b { color: #fff; }
+.menu .burger { margin-left: 30px; }
+.menu .burger a { padding: 15px 0 0; cursor: pointer; }
+.header.solid, .header.always { background: #fff; }
+.header.solid .menu a, .header.always .menu a { color: #000; }
+.header.solid .logo-mark .dura, .header.always .logo-mark .dura { color: var(--brand-navy); }
+
+/* side menu (burger) */
+.drawer { position: fixed; inset: 0; z-index: 200; background: var(--dark); color: #fff; padding: 120px var(--o2) 40px; display: none; flex-direction: column; gap: 6px; overflow-y: auto; }
+.drawer.open { display: flex; }
+.drawer a { font-family: var(--bebas); font-size: 40px; line-height: 46px; letter-spacing: .9px; opacity: .45; transition: opacity .15s; align-self: flex-start; }
+.drawer a:hover, .drawer a.on { opacity: 1; }
+.drawer .close { position: absolute; top: 26px; right: var(--side); font-size: 26px; cursor: pointer; background: none; border: 0; color: #fff; }
+.drawer .small { font-size: 15px; line-height: 24px; color: rgba(255,255,255,.6); margin-top: 34px; }
+
+/* ---------- image slots ---------- */
+.slot { position: relative; background: #2a2a2a; overflow: hidden; }
+.slot img, .slot video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- home hero (video) ---------- */
+.banner { position: relative; height: 100vh; min-height: 560px; overflow: hidden; margin-bottom: 36px; background: #000; }
+.banner .slot { position: absolute; inset: 0; background: #000; }
+.banner .slot img, .banner .slot video { opacity: .85; }
+.banner .txt { position: absolute; left: 0; right: 0; top: calc(100% - 214px); bottom: 0; }
+.banner h1 { padding-left: 25%; font-family: var(--bebas); font-size: 48px; line-height: 48px; letter-spacing: 1px; color: #fff; margin-bottom: 20px; }
+.banner h1 span { display: block; }
+.banner .line { position: absolute; left: 25%; top: 120px; bottom: 0; width: 1px; background: #fff; }
+
+/* full-width picture at the top of a model page (Euromobil model / catalogue pages) */
+.cover { height: 700px; margin-top: 0; }
+.cover .slot { height: 100%; }
+
+/* ---------- page openings ---------- */
+/* title + line of text, at offset-1 (News, Cataloghi, Azienda) */
+.page-title { padding: 200px var(--o1) 60px; }
+.page-title h1 { margin-bottom: 20px; }
+.page-title p { font-size: 18px; line-height: 28px; max-width: 640px; }
+/* model intro under a cover picture (Telero) */
+.model-intro { padding: 60px var(--o1) 90px; }
+.model-intro h1 { margin-bottom: 20px; }
+.model-intro p { font-size: 15px; line-height: 26px; max-width: 375px; }
+/* big light sentence at offset-2 (Cucine) */
+.lead { padding: 200px 0 0 var(--o2); }
+.lead h2 { font-size: 25px; line-height: 36px; font-weight: 300; color: var(--ink); max-width: 715px; }
+
+/* ---------- sticky index + content column (Cucine, model pages) ---------- */
+.indexed { position: relative; display: grid; grid-template-columns: var(--o2) 1fr; margin: 50px 0 0; }
+.index { position: sticky; top: 140px; align-self: start; list-style: none; margin: 0; padding: 18px 0 0; }
+.index li { margin-bottom: 16px; }
+.index a { position: relative; display: block; padding-left: var(--side); font-family: var(--bebas); font-size: 16px; line-height: 19.2px; letter-spacing: 1px; color: #000; opacity: .3; transition: opacity .2s; text-transform: uppercase; }
+.index a::before { content: ""; position: absolute; left: 0; top: 9.6px; width: 0; height: 1px; background: #000; transition: width .3s; }
+.index a.active, .index a:hover { opacity: 1; }
+.index a.active::before { width: 40px; }
+.blocks > * { margin-bottom: 20px; }
+
+/* a module family (drawn from the configurator presets) */
+.family { background: var(--grey); padding: 54px 60px 46px; }
+.family h3 { margin-bottom: 8px; }
+.family > p { font-size: 15px; line-height: 26px; max-width: 520px; margin-bottom: 34px; }
+.mods { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 34px 30px; }
+.mod { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.mod svg { height: auto; }
+.mod .n { font-size: 13px; line-height: 18px; max-width: 170px; }
+.mod .d { font-size: 12px; color: #777; }
+.mod:hover .n { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- SEO / text block at offset-2 ---------- */
+.text-block { padding: 110px 0 110px var(--o2); }
+.text-block h1, .text-block h2 { margin-bottom: 20px; }
+.text-block p { font-size: 18px; line-height: 28px; max-width: 448px; margin-bottom: 20px; }
+.text-block p b { font-weight: 500; }
+.text-block.wide p { max-width: 640px; }
+
+/* ---------- home: dark box on a full picture ---------- */
+.tour { position: relative; }
+.tour .slot { height: 700px; }
+.tour__box { position: absolute; top: 110px; right: 57px; width: 480px; height: 480px; padding: 60px; background: var(--dark); color: #fff; display: flex; flex-direction: column; }
+.tour__pretitle { display: inline-block; align-self: flex-start; font-family: var(--bebas); font-size: 18px; line-height: 21.6px; letter-spacing: .9px; padding-bottom: 9px; margin-bottom: 13.5px; border-bottom: 4px solid #fff; text-transform: uppercase; }
+.tour__title { font-family: var(--bebas); font-size: 40px; line-height: 36px; letter-spacing: .9px; text-transform: uppercase; }
+.tour__text { margin-top: 18px; font-size: 15px; line-height: 23px; color: rgba(255,255,255,.75); }
+
+/* ---------- buttons & links ---------- */
+.btn { margin-top: auto; align-self: flex-start; display: inline-block; font-family: var(--grotesk); font-weight: 400; font-size: 15px; line-height: 22.5px; padding: 11px 30px 15px; border: 1px solid #fff; color: #fff; background: transparent; cursor: pointer; transition: background-color .2s, color .2s; }
+.btn:hover { background: #fff; color: var(--dark); }
+.btn.dark { border-color: var(--dark); color: var(--dark); }
+.btn.dark:hover { background: var(--dark); color: #fff; }
+/* form button (Euromobil uk-button-primary) */
+.btn-primary { display: inline-block; background: var(--dark); color: #fff; border: 1px solid var(--dark); font-size: 14px; line-height: 21px; font-weight: 400; text-transform: uppercase; padding: 14px 30px; cursor: pointer; transition: background-color .2s, color .2s; }
+.btn-primary:hover { background: #fff; color: var(--dark); }
+.btn-primary[disabled], .btn[disabled] { opacity: .35; pointer-events: none; }
+.btn-txt { display: inline-block; font-weight: 400; font-size: 15px; line-height: 20px; border-bottom: 1px solid currentColor; padding-bottom: 1px; cursor: pointer; }
+.btn-txt:hover { border-color: transparent; }
+
+/* ---------- 3-column cards with grey dividers (home news row) ---------- */
+.news { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.news .item { border-left: 1px solid var(--line); }
+.news .item:first-child { border-left: 0; }
+.news a, .news .card { display: flex; flex-direction: column; height: 100%; padding: 70px; }
+.news h5 { font-weight: 300; font-size: 23px; line-height: 30px; color: var(--ink); margin-bottom: 20px; }
+.news p { font-size: 16px; line-height: 24px; color: #000; margin: 20px 0 0; }
+.news .more { align-self: flex-start; margin-top: auto; padding-top: 44px; }
+.news .more span { font-weight: 400; font-size: 15px; line-height: 20px; border-bottom: 1px solid #000; padding-bottom: 1px; }
+.news a:hover .more span { border-color: transparent; }
+.news .pre { font-family: var(--bebas); font-size: 18px; letter-spacing: .9px; color: var(--ink); margin-bottom: 14px; }
+
+/* ---------- 2-column list (News & Eventi) ---------- */
+.list { display: grid; grid-template-columns: 1fr 1fr; gap: 70px 40px; padding: 0 var(--o1) 110px; }
+.list .post { display: flex; flex-direction: column; }
+.list .post .slot { aspect-ratio: 517 / 300; margin-bottom: 30px; }
+.list .post h5 { font-weight: 500; font-size: 18px; line-height: 28px; color: var(--ink); margin-bottom: 20px; }
+.list .post p { font-size: 16px; line-height: 24px; margin-bottom: 32px; }
+.list .post .btn-txt { align-self: flex-start; margin-top: auto; }
+.list .post[hidden] { display: none; }
+.filters { display: flex; gap: 28px; padding: 0 var(--o1) 50px; }
+.filters button { position: relative; background: none; border: 0; padding: 0; font-family: var(--bebas); font-size: 16px; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; opacity: .3; }
+.filters button.on, .filters button:hover { opacity: 1; }
+
+/* ---------- dark materials block (Materiali) ---------- */
+.materials { background: var(--dark); color: #fff; padding: 60px var(--o1) 70px; }
+section.materials + section.materials { padding-top: 0; }
+.blocks .materials { padding: 60px var(--o1) 70px; }
+.materials h3 { color: #fff; margin-bottom: 10px; }
+.materials > p { font-size: 15px; line-height: 26px; color: rgba(255,255,255,.75); max-width: 520px; margin-bottom: 40px; }
+.mat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 40px 30px; }
+.mat .chip { width: 80px; height: 80px; background-size: cover; background-position: center; }
+.mat .n { margin-top: 22px; font-family: var(--bebas); font-size: 18px; line-height: 21.6px; letter-spacing: .9px; text-transform: uppercase; }
+.mat .s { margin-top: 4px; font-size: 13px; line-height: 18px; text-transform: uppercase; color: rgba(255,255,255,.6); }
+
+/* ---------- forms ---------- */
+.form-block { padding: 0 var(--o2) 110px; }
+.form { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 30px; max-width: 760px; }
+.form .full { grid-column: 1 / -1; }
+.field label { display: block; font-size: 13px; font-weight: 400; margin-bottom: 6px; text-transform: uppercase; color: #555; }
+.field input, .field select, .field textarea { width: 100%; border: 0; border-bottom: 1px solid #c8c8c8; background: transparent; padding: 10px 0; font-size: 16px; font-weight: 300; border-radius: 0; outline: none; }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: #000; }
+.field textarea { min-height: 110px; resize: vertical; }
+.form .msg { grid-column: 1 / -1; font-size: 15px; }
+.form .msg.err { color: #b3261e; }
+
+/* ---------- contact info columns ---------- */
+.info { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; padding: 0 var(--o2) 90px; }
+.info h4 { font-family: var(--bebas); font-size: 18px; letter-spacing: .9px; text-transform: uppercase; margin-bottom: 12px; color: var(--ink); }
+.info p { font-size: 16px; line-height: 26px; }
+.info a { border-bottom: 1px solid currentColor; }
+.info a:hover { border-color: transparent; }
+
+/* ---------- footer ---------- */
+footer { background: var(--dark); color: #fff; padding: 100px var(--side) 0; min-height: 320px; }
+.f-top { display: flex; align-items: center; justify-content: space-between; }
+.f-brand { display: flex; align-items: center; }
+.f-brand .logo-mark { padding-right: 36px; margin-right: 36px; border-right: 1px solid rgba(255,255,255,.35); height: 76px; }
+.f-brand .tagline { font-size: 15px; line-height: 22px; color: rgba(255,255,255,.7); }
+.f-brand .tagline b { display: block; font-weight: 400; color: #fff; }
+.f-social { display: flex; gap: 19px; }
+.f-social a { width: 35px; height: 35px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; transition: opacity .2s; }
+.f-social a:hover { opacity: .75; }
+.f-social svg { width: 17px; height: 17px; fill: #000; }
+.f-bottom { display: flex; justify-content: space-between; margin-top: 69px; padding-bottom: 40px; font-size: 13px; line-height: 19.5px; }
+.f-bottom .links { color: rgba(255,255,255,.5); }
+.f-bottom .links a { color: #fff; margin-left: 35px; }
+.f-bottom a:hover { text-decoration: underline; }
+
+/* ---------- reveal ---------- */
+.reveal { opacity: 0; transform: translateY(40px); transition: opacity 1s ease, transform 1s ease; }
+.reveal.in { opacity: 1; transform: none; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1199px) {
+  .menu .text, .menu .icon.hide-m { display: none; }
+  .menu .lang { margin-left: 0; }
+}
+@media (max-width: 959px) {
+  :root { --side: 20px; --o1: 20px; --o2: 20px; }
+  .banner h1 { padding-left: 20px; font-size: 40px; line-height: 40px; }
+  .banner .line { left: 20px; }
+  .cover { height: 420px; }
+  .page-title, .lead { padding-top: 130px; }
+  .indexed { grid-template-columns: 1fr; }
+  .index { display: none; }
+  .blocks { padding: 0; }
+  .family { padding: 36px 20px; }
+  .mods { gap: 26px 18px; }
+  .text-block { padding: 70px 20px; }
+  .tour .slot { height: 420px; }
+  .tour__box { position: relative; top: 0; right: 0; width: 100%; height: auto; min-height: 320px; padding: 40px 20px; }
+  .tour__box .btn { margin-top: 40px; }
+  .news { grid-template-columns: 1fr; }
+  .news .item { border-left: 0; border-top: 1px solid var(--line); }
+  .news a, .news .card { padding: 40px 20px; }
+  .list { grid-template-columns: 1fr; gap: 50px; }
+  .filters { overflow-x: auto; }
+  .info { grid-template-columns: 1fr; gap: 30px; }
+  .form { grid-template-columns: 1fr; }
+  .materials { padding: 50px 20px; }
+  footer { padding-top: 60px; }
+  .f-top, .f-bottom { flex-direction: column; align-items: flex-start; gap: 30px; }
+  .f-brand { flex-direction: column; align-items: flex-start; gap: 20px; }
+  .f-brand .logo-mark { border: 0; height: auto; margin: 0; padding: 0; }
+  .f-bottom .links a { display: inline-block; margin: 8px 20px 0 0; }
+  .f-bottom .links span { display: block; }
+}
