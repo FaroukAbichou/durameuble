@@ -55,7 +55,19 @@
     if (window.DM_STATIC) {
       // no server (GitHub Pages): the request goes out as a WhatsApp message
       const lines = body.door ? Object.entries(body.door).map(([k, v]) => `${k} : ${v}`) : [];
-      const text = `Bonjour Le DuraMeuble, ${kind === 'porte' ? 'demande de devis porte' : 'je vous contacte pour un projet'} :\n${lines.join('\n')}${lines.length ? '\n' : ''}\n${client.name} — ${client.phone}${client.city ? ' — ' + client.city : ''}${client.email ? '\n' + client.email : ''}${client.message ? '\n' + client.message : ''}`;
+      form.querySelectorAll('[data-k]').forEach(el => { if (el.value) lines.push(`${el.dataset.k} : ${el.value}`); });
+      const pj = form.querySelector('[data-projet]');
+      if (pj && pj.checked) {
+        try {
+          const items = JSON.parse(localStorage.getItem('dm-projet-v1') || '[]');
+          if (items.length) {
+            lines.push(`Mon projet (${items.length} module${items.length > 1 ? 's' : ''}) :`);
+            items.forEach(it => lines.push(`- ${it.qty > 1 ? it.qty + ' × ' : ''}${it.name || it.label || it.type || 'Module'}${it.dims ? ` ${it.dims.join(' × ')} mm` : ''}`));
+          }
+        } catch (_) {}
+      }
+      const title = { porte: 'demande de devis porte', rdv: 'demande de rendez-vous de conception' }[kind] || 'je vous contacte pour un projet';
+      const text = `Bonjour Le DuraMeuble, ${title} :\n${lines.join('\n')}${lines.length ? '\n' : ''}\n${client.name} — ${client.phone}${client.city ? ' — ' + client.city : ''}${client.email ? '\n' + client.email : ''}${client.message ? '\n' + client.message : ''}`;
       msg.innerHTML = `Votre message est prêt. <a class="btn-txt" href="https://wa.me/21624777792?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">Ouvrir WhatsApp et envoyer</a>`;
       return;
     }
